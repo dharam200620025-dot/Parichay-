@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parichay — A proper introduction, on paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.png" type="image/png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+  :root{
+    --cream:#FAF6EE;
+    --cream-2:#F2EBDA;
+    --ink:#221F1B;
+    --ink-soft:#5B564C;
+    --indigo:#22314F;
+    --indigo-dark:#16213A;
+    --gold:#C08635;
+    --gold-soft:#E4C48F;
+    --sage:#4F6F5C;
+    --line:#E1D7BD;
+    --white:#FFFDF8;
+    --radius:2px;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --cream:#1B1912; --cream-2:#221F17; --ink:#F3EEE2; --ink-soft:#C9C1AC;
+      --white:#221F17; --line:#3A3527;
+    }
+  }
+  :root[data-theme="dark"]{
+    --cream:#1B1912; --cream-2:#221F17; --ink:#F3EEE2; --ink-soft:#C9C1AC;
+    --white:#221F17; --line:#3A3527;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-padding-top: calc(84px + env(safe-area-inset-top,0px));}
+  body{
+    margin:0; color:var(--ink);
+    font-family:'Inter',sans-serif; line-height:1.55; background:var(--white);
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif; margin:0; font-weight:600; color:var(--ink);}
+  p{margin:0;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  button{font-family:inherit; cursor:pointer;}
+  ::selection{background:var(--gold-soft); color:var(--indigo-dark);}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+  /* ---------- HEADER ---------- */
+  header.site{
+    position:sticky; top:0; z-index:60;
+    background:var(--indigo); color:#EFEAD9;
+    border-bottom:3px solid var(--gold);
+    padding-top:env(safe-area-inset-top,0px);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px; max-width:1180px; margin:0 auto; gap:20px;
+  }
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none;}
+  .brand-mark{
+    width:40px; height:40px; border-radius:50%;
+    background:var(--gold); color:var(--indigo-dark);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; font-size:19px; flex-shrink:0;
+  }
+  .brand-text{display:flex; flex-direction:column; line-height:1.1;}
+  .brand-text strong{font-family:'Fraunces',serif; font-size:22px; color:#fff; letter-spacing:.2px;}
+  .brand-text span{font-size:11px; color:var(--gold-soft); margin-top:3px;}
+  nav.main-nav{display:flex; align-items:center; gap:30px;}
+  nav.main-nav a{
+    text-decoration:none; color:#DCD6C3; font-size:15px; font-weight:500;
+    position:relative; padding:4px 0;
+  }
+  nav.main-nav a:hover{color:#fff;}
+  nav.main-nav a::after{
+    content:""; position:absolute; left:0; bottom:-4px; height:2px; width:0;
+    background:var(--gold); transition:width .25s ease;
+  }
+  nav.main-nav a:hover::after{width:100%;}
+  .header-actions{display:flex; align-items:center; gap:12px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:1px solid transparent; padding:10px 20px; font-size:14px; font-weight:600;
+    border-radius:var(--radius); text-decoration:none; transition:transform .15s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-gold{background:var(--gold); color:var(--indigo-dark);}
+  .btn-gold:hover{background:#D4964A;}
+  .btn-outline{background:transparent; color:#EFEAD9; border-color:#5A6A87;}
+  .btn-outline:hover{border-color:var(--gold); color:#fff;}
+  .btn-dark{background:var(--indigo); color:#fff;}
+  .btn-dark:hover{background:var(--indigo-dark);}
+  .btn-block{width:100%;}
+  .hamburger{display:none; background:none; border:0; color:#fff; padding:6px;}
+  .hamburger svg{width:26px; height:26px;}
+
+  #userChip{display:none; align-items:center; gap:10px; color:#EFEAD9; font-size:14px;}
+  #userChip .avatar{
+    width:32px; height:32px; border-radius:50%; background:var(--sage); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:600;
+  }
+  #userChip button{background:none; border:1px solid #5A6A87; color:#DCD6C3; font-size:12px; padding:6px 10px; border-radius:2px;}
+  #userChip button:hover{border-color:var(--gold); color:#fff;}
+
+  /* ---------- SECTION SHELLS ---------- */
+  section{padding:64px 0;}
+  .section-head{max-width:620px; margin-bottom:38px;}
+  .section-head .tag{color:var(--sage); font-size:13px; font-weight:600; letter-spacing:.3px; text-transform:uppercase;}
+  .section-head h2{font-size:clamp(26px,3.2vw,38px); margin-top:8px; line-height:1.15;}
+  .section-head p{color:var(--ink-soft); margin-top:12px; font-size:15.5px; max-width:540px;}
+
+  /* ---------- TEMPLATES ---------- */
+  .tpl-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .tpl-card{
+    background:var(--cream-2); border:1px solid var(--line); border-radius:4px; overflow:hidden;
+    cursor:pointer; transition:box-shadow .2s ease, border-color .2s ease;
+  }
+  .tpl-card:hover{box-shadow:0 14px 30px -14px rgba(20,20,10,.35); border-color:var(--gold);}
+  .tpl-card.active{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold-soft);}
+  .tpl-thumb{aspect-ratio:3/2.8; background:var(--white); padding:14px; position:relative;}
+  .tpl-thumb .mini-bar{height:9px; border-radius:2px; margin-bottom:8px;}
+  .tpl-thumb .mini-line{height:5px; background:#E7E2D3; border-radius:2px; margin-bottom:5px;}
+  .tpl-meta{padding:12px 14px; display:flex; align-items:center; justify-content:space-between;}
+  .tpl-meta h4{font-size:14px;}
+  .tpl-meta span{font-size:11px; color:var(--ink-soft);}
+  .tpl-pick{font-size:11.5px; font-weight:700; color:var(--sage);}
+
+  .t1 .mini-bar{background:var(--indigo); width:55%;}
+  .t1 .mini-line{width:80%;}
+  .t2 .mini-bar{background:var(--sage); width:100%; height:22px;}
+  .t2 .mini-line{width:60%;}
+  .t3 .mini-bar{background:var(--gold); width:34px; height:34px; float:right; border-radius:50%; margin-left:10px;}
+  .t3 .mini-line{width:50%;}
+  .t4 .mini-bar{background:var(--ink); width:100%; height:4px; margin-bottom:14px;}
+  .t4 .mini-line{width:70%;}
+  .t5 .mini-bar{background:linear-gradient(90deg,var(--indigo),var(--sage)); width:100%; height:14px;}
+  .t5 .mini-line{width:65%;}
+  .t6 .mini-bar{background:var(--gold-soft); width:100%; height:18px; border:1px solid var(--gold);}
+  .t6 .mini-line{width:55%;}
+
+  /* ---------- BUILDER ---------- */
+  .builder-shell{
+    display:grid; grid-template-columns:.95fr 1.05fr; gap:36px; align-items:start;
+    background:var(--cream-2); border:1px solid var(--line); border-radius:6px; padding:34px;
+  }
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12.5px; font-weight:600; color:var(--ink-soft); margin-bottom:6px; letter-spacing:.2px;}
+  .field input, .field textarea{
+    width:100%; border:1px solid var(--line); background:var(--white); color:var(--ink);
+    padding:10px 12px; font-family:'Inter',sans-serif; font-size:14px; border-radius:2px; resize:vertical;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--gold);}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .builder-tools{display:flex; gap:10px; margin-top:6px; flex-wrap:wrap;}
+
+  .preview-stage{position:sticky; top:94px;}
+  .resume-paper{
+    background:#fff; color:#20201D; box-shadow:0 20px 46px -20px rgba(20,20,10,.4);
+    padding:40px; min-height:540px; border-radius:2px; font-size:13.5px; line-height:1.5;
+  }
+  .rp-name{font-family:'Fraunces',serif; font-size:26px; margin-bottom:2px;}
+  .rp-role{font-size:13px; color:#6B6455; margin-bottom:10px;}
+  .rp-contact{font-size:11.5px; color:#6B6455; display:flex; gap:14px; flex-wrap:wrap; margin-bottom:18px;}
+  .rp-h{font-size:11px; letter-spacing:1px; font-weight:700; margin:18px 0 8px; padding-bottom:4px; text-transform:uppercase;}
+  .rp-block p{color:#3A3730; white-space:pre-wrap;}
+  .rp-skills{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+  .rp-skills span{font-size:10.5px; padding:3px 9px; border-radius:20px;}
+
+  .rp-head-row{display:flex; align-items:flex-start; gap:16px;}
+  .rp-photo-wrap{display:none; flex-shrink:0;}
+  .rp-photo{width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--line); display:block;}
+  .rp-head-text{flex:1; min-width:0;}
+
+  .avatar-upload{display:flex; align-items:center; gap:14px; margin-bottom:10px;}
+  .avatar-preview{
+    width:56px; height:56px; border-radius:50%; background:var(--cream-2); border:1px dashed var(--line);
+    display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; color:var(--ink-soft);
+    font-size:9.5px; text-align:center; line-height:1.2; padding:2px;
+  }
+  .avatar-preview img{width:100%; height:100%; object-fit:cover;}
+  .avatar-actions{display:flex; flex-direction:column; gap:6px;}
+  .avatar-actions label.file-btn{
+    display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--sage);
+    cursor:pointer; border:1px solid var(--line); padding:7px 12px; border-radius:2px; background:var(--white); width:fit-content;
+  }
+  .avatar-actions label.file-btn:hover{border-color:var(--sage);}
+  .avatar-actions input[type=file]{display:none;}
+  .avatar-actions .remove-photo{font-size:11.5px; color:var(--ink-soft); background:none; border:0; text-align:left; padding:0; text-decoration:underline; width:fit-content;}
+  .checkbox-row{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft); margin-top:2px;}
+  .checkbox-row input{width:16px; height:16px;}
+  .checkbox-row label{margin:0; font-weight:500; font-size:13px; color:var(--ink-soft);}
+
+  /* resume theme variants */
+  .theme-t1 .rp-name{color:var(--indigo);}
+  .theme-t1 .rp-h{color:var(--indigo); border-bottom:2px solid var(--gold);}
+  .theme-t1 .rp-skills span{background:#EEF1F6; color:var(--indigo); border:1px solid #C9D2E2;}
+
+  .theme-t2{padding-top:0;}
+  .theme-t2 .rp-band{background:var(--sage); color:#fff; margin:0 -40px 20px; padding:26px 40px 18px;}
+  .theme-t2 .rp-h{color:var(--sage); border-bottom:1px solid #D7E4DC;}
+  .theme-t2 .rp-skills span{background:#EAF2EE; color:var(--sage);}
+
+  .theme-t3 .rp-name{color:var(--gold);}
+  .theme-t3 .rp-h{color:#8A5D1E; border-bottom:1px dashed var(--gold);}
+  .theme-t3 .rp-skills span{background:#FBF0DE; color:#8A5D1E;}
+
+  .theme-t4 .rp-name{color:#111; font-weight:700; text-transform:uppercase; letter-spacing:1px;}
+  .theme-t4 .rp-h{color:#111; border-top:2px solid #111; border-bottom:none; padding-top:6px;}
+  .theme-t4 .rp-skills span{background:#111; color:#fff;}
+
+  .theme-t5{border-top:8px solid; border-image:linear-gradient(90deg,var(--indigo),var(--sage)) 1;}
+  .theme-t5 .rp-name{color:var(--indigo);}
+  .theme-t5 .rp-h{color:var(--sage); border-bottom:1px solid #ddd;}
+  .theme-t5 .rp-skills span{background:#F1F3EE; color:var(--sage);}
+
+  .theme-t6{background:#FFFDF6;}
+  .theme-t6 .rp-name{color:#8A5D1E;}
+  .theme-t6 .rp-h{color:#8A5D1E; border-bottom:2px solid var(--gold-soft);}
+  .theme-t6 .rp-skills span{background:var(--gold-soft); color:#5C3E14;}
+
+  .theme-x .rp-name{color:var(--ac);}
+  .theme-x .rp-h{color:var(--ac); border-bottom:2px solid var(--ac);}
+  .theme-x .rp-skills span{background:var(--bg); color:var(--ac);}
+
+  /* ---------- ENTRIES & ATS ---------- */
+  .entry{border:1px solid var(--line); background:var(--white); padding:10px; margin-bottom:10px; position:relative; border-radius:2px;}
+  .entry input,.entry textarea{width:100%; border:1px solid var(--line); background:var(--cream); color:var(--ink); padding:8px 10px; font:14px 'Inter',sans-serif; margin-bottom:6px;}
+  .entry .rm{position:absolute; top:2px; right:6px; background:none; border:0; color:var(--ink-soft); font-size:18px;}
+  .add-btn{background:none; border:1px dashed var(--sage); color:var(--sage); padding:8px 14px; font-weight:600; font-size:13px; border-radius:2px;}
+  .rp-item{margin-bottom:10px;} .rp-item b{display:block;} .rp-item span{white-space:pre-wrap; color:#3A3730;}
+  #atsOut{margin-top:14px; font-size:13px;} #atsOut .score{font-family:'Fraunces',serif; font-size:22px;} #atsOut li{margin:3px 0; list-style:none;} .ok{color:var(--sage);} .bad{color:#B23A3A;}
+  #atsOut input{width:100%; padding:8px; border:1px solid var(--line); background:var(--white); color:var(--ink); margin-top:6px;}
+  #langSel{background:transparent; color:#EFEAD9; border:1px solid #5A6A87; padding:7px 8px; border-radius:2px; font-size:13px;} #langSel option{color:#111;}
+
+  /* ---------- PARICHAY V3 FEATURES CSS ---------- */
+  .pf-card{border:1px solid var(--line);background:var(--white);padding:14px;margin-bottom:16px;border-radius:2px}
+  .pf-card h4{font-size:15px;margin-bottom:8px}
+  .pf-card textarea,.pf-card input{width:100%;border:1px solid var(--line);background:var(--cream);color:var(--ink);padding:8px 10px;font:14px 'Inter',sans-serif;margin-top:6px}
+  .pf-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+  .pf-tele{background:#10182B;color:#fff;padding:14px;height:130px;overflow:hidden;font-size:18px;line-height:1.5;border-radius:2px;margin-top:8px}
+  #pfVideo{width:100%;max-height:260px;background:#000;margin-top:8px;border-radius:2px}
+  .pf-timer{font-variant-numeric:tabular-nums;font-weight:700;color:#B23A3A}
+  .pf-bar{height:10px;background:var(--cream-2);border-radius:5px;overflow:hidden;margin:8px 0}
+  .pf-bar i{display:block;height:100%;background:var(--sage);transition:width .6s}
+  .pf-badge{background:var(--gold);color:var(--indigo-dark);padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;margin-left:6px}
+  .demo-badge{display:inline-flex;gap:6px;align-items:center;margin:4px 6px 0 0;padding:3px 10px;border-radius:20px;border:1px solid var(--sage);background:#EAF2EE;color:var(--sage);font:600 11px Inter,sans-serif;cursor:pointer}
+  .rp-link{font-size:11px;margin-right:8px;color:#3A3730}
+  .pf-modal{position:fixed;inset:0;background:rgba(10,14,25,.7);display:none;align-items:center;justify-content:center;z-index:150;padding:16px}
+  .pf-modal.open{display:flex}
+  .pf-modal .box{background:var(--white);width:min(960px,100%);height:min(80vh,640px);display:flex;flex-direction:column;border-radius:4px;overflow:hidden;}
+  .pf-modal .bar{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+  .pf-modal iframe{flex:1;border:0;width:100%;background:#fff;}
+  .rp-footer{display:flex;gap:18px;align-items:center;border-top:1px solid #ddd;margin-top:22px;padding-top:14px;font-size:10.5px;color:#6B6455;flex-wrap:wrap}
+  .rp-footer .qr{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:110px;text-align:center;word-break:break-all}
+
+  /* ---------- FOOTER (CLEANED) ---------- */
+  footer.site{background:var(--indigo-dark); color:#AEB3C4; padding:42px 0 0;}
+  .footer-grid{display:grid; grid-template-columns:1.6fr 1fr; gap:40px; padding-bottom:32px; border-bottom:1px solid #2A3550;}
+  .footer-brand .brand-text strong{color:#fff;}
+  .footer-grid p.blurb{margin-top:12px; font-size:13.5px; color:#8B90A6; max-width:360px; line-height:1.6;}
+  .footer-col h5{color:#EFEAD9; font-size:13px; letter-spacing:.3px; margin-bottom:12px;}
+  .footer-col a{display:block; text-decoration:none; color:#8B90A6; font-size:13.5px; margin-bottom:8px;}
+  .footer-col a:hover{color:var(--gold-soft);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding:18px 0; font-size:12.5px; color:#6E7390; flex-wrap:wrap; gap:10px;}
+
+  /* ---------- EMAIL OTP AUTH MODAL ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(15,17,26,.65); backdrop-blur:blur(2px);
+    display:none; align-items:center; justify-content:center; z-index:100; padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .auth-card{
+    background:var(--white); width:100%; max-width:780px; border-radius:6px; overflow:hidden;
+    display:grid; grid-template-columns:1fr 1fr; box-shadow:0 40px 80px -20px rgba(0,0,0,.5);
+    position:relative;
+  }
+  .auth-side{
+    background:var(--indigo); color:#EFEAD9; padding:34px 28px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .auth-side h3{color:#fff; font-size:22px; margin-top:18px; line-height:1.3;}
+  .auth-side p{color:#AEB3C4; font-size:13.5px; margin-top:10px; line-height:1.6;}
+  .auth-side .quote{margin-top:24px; font-size:12.5px; color:var(--gold-soft); border-top:1px solid #2A3550; padding-top:14px;}
+  .auth-main{padding:34px 30px; display:flex; flex-direction:column; justify-content:center;}
+  .auth-close{position:absolute; top:14px; right:16px; background:none; border:0; font-size:22px; color:var(--ink-soft); line-height:1; z-index:5;}
+  .small-note{font-size:12px; color:var(--ink-soft); margin-top:12px;}
+
+  /* ---------- TOAST ---------- */
+  #toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--indigo); color:#fff; padding:13px 22px; border-radius:4px; font-size:13.5px;
+    box-shadow:0 14px 30px rgba(0,0,0,.3); z-index:200; opacity:0; pointer-events:none; transition:all .3s ease;
+    border-left:3px solid var(--gold); max-width:90vw; text-align:center;
+  }
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width: 960px){
+    .tpl-grid{grid-template-columns:repeat(2,1fr);}
+    .builder-shell{grid-template-columns:1fr;}
+    .preview-stage{position:static;}
+    .auth-card{grid-template-columns:1fr;}
+    .auth-side{display:none;}
+    nav.main-nav{display:none;}
+    nav.main-nav.open{display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:var(--indigo-dark); padding:16px 28px; border-bottom:2px solid var(--gold);}
+    .hamburger{display:block;}
+  }
+
+  @media print{
+    header.site, #templates, .builder-shell > div:first-child, footer.site, .modal-overlay, .pf-modal, #toast, .section-head { display:none !important; }
+    body, section { background:#fff !important; padding:0 !important; margin:0 !important; }
+    .wrap { max-width:100% !important; padding:0 !important; }
+    .builder-shell { display:block !important; background:none !important; border:0 !important; padding:0 !important; }
+    .resume-paper { box-shadow:none !important; padding:12px !important; }
+    .demo-badge::after{content:" (" attr(data-url) ")"}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">P</span>
+      <div class="brand-text">
+        <strong>Parichay</strong>
+        <span>a proper introduction, on paper</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#templates">Templates</a>
+      <a href="#builder">Builder</a>
+    </nav>
+
+    <div class="header-actions">
+      <select id="langSel" aria-label="Language" onchange="setLang(this.value)"></select>
+      <div id="authButtons" style="display:flex; gap:10px;">
+        <button class="btn btn-outline" onclick="openAuth()">Log in</button>
+        <button class="btn btn-gold" onclick="openAuth()">Verify & Sync</button>
+      </div>
+      <div id="userChip">
+        <div class="avatar" id="userAvatar">P</div>
+        <span id="userName">You</span>
+        <button onclick="logout()">Log out</button>
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- TEMPLATES SECTION -->
+  <section id="templates" style="background:var(--cream-2); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="tag">Templates</div>
+        <h2>Twelve starting points, all editable</h2>
+        <p>Click any template to load it into the builder below with your details already in place.</p>
+      </div>
+
+      <div class="tpl-grid" id="tplGrid">
+        <div class="tpl-card t1" data-tpl="theme-t1" data-name="Indigo Classic">
+          <div class="tpl-thumb t1"><div class="mini-bar"></div><div class="mini-line" style="width:60%"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+          <div class="tpl-meta"><div><h4>Indigo Classic</h4><span>Corporate roles</span></div><span class="tpl-pick">Use →</span></div>
+        </div>
+        <div class="tpl-card t2" data-tpl="theme-t2" data-name="Sage Band">
+          <div class="tpl-thumb t2"><div class="mini-bar"></div><div class="mini-line" style="width:60%; margin-top:10px"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+          <div class="tpl-meta"><div><h4>Sage Band</h4><span>Design & marketing</span></div><span class="tpl-pick">Use →</span></div>
+        </div>
+        <div class="tpl-card t3" data-tpl="theme-t3" data-name="Gold Minimal">
+          <div class="tpl-thumb t3"><div class="mini-bar"></div><div class="mini-line" style="width:60%"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+          <div class="tpl-meta"><div><h4>Gold Minimal</h4><span>Internships</span></div><span class="tpl-pick">Use →</span></div>
+        </div>
+        <div class="tpl-card t4" data-tpl="theme-t4" data-name="Mono Ink">
+          <div class="tpl-thumb t4"><div class="mini-bar"></div><div class="mini-line" style="width:60%"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+          <div class="tpl-meta"><div><h4>Mono Ink</h4><span>Research & academia</span></div><span class="tpl-pick">Use →</span></div>
+        </div>
+        <div class="tpl-card t5" data-tpl="theme-t5" data-name="Dual Tone">
+          <div class="tpl-thumb t5"><div class="mini-bar"></div><div class="mini-line" style="width:60%; margin-top:10px"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+          <div class="tpl-meta"><div><h4>Dual Tone</h4><span>Engineering</span></div><span class="tpl-pick">Use →</span></div>
+        </div>
+        <div class="tpl-card t6" data-tpl="theme-t6" data-name="Warm Paper">
+          <div class="tpl-thumb t6"><div class="mini-bar"></div><div class="mini-line" style="width:60%"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+          <div class="tpl-meta"><div><h4>Warm Paper</h4><span>First resumes</span></div><span class="tpl-pick">Use →</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILDER SECTION -->
+  <section id="builder">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="tag">Builder</div>
+        <h2>Fill it in, see it take shape</h2>
+        <p>Currently using <strong id="activeTplName">Indigo Classic</strong>. Pick any of the 12 templates above.</p>
+      </div>
+
+      <div class="builder-shell">
+        <div>
+          <div class="field">
+            <label>Profile photo</label>
+            <div class="avatar-upload">
+              <div class="avatar-preview" id="resumeAvatarPreview">No photo</div>
+              <div class="avatar-actions">
+                <label class="file-btn" for="f-photo">Upload photo</label>
+                <input type="file" id="f-photo" accept="image/*" onchange="handlePhotoUpload(event)">
+                <button type="button" class="remove-photo" id="removePhotoBtn" onclick="removePhoto()" style="display:none;">Remove photo</button>
+              </div>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="f-show-photo" disabled onchange="renderResume()">
+              <label for="f-show-photo">Show photo on resume</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" type="text" value="Aditi Sharma" oninput="renderResume()">
+          </div>
+          <div class="field">
+            <label for="f-role">Target role / title</label>
+            <input id="f-role" type="text" value="Mechanical Engineering Graduate" oninput="renderResume()">
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" type="email" value="aditi.sharma@email.com" oninput="renderResume()">
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input id="f-phone" type="text" value="+91 98765 43210" oninput="renderResume()">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-loc">Location</label>
+            <input id="f-loc" type="text" value="Mathura, Uttar Pradesh" oninput="renderResume()">
+          </div>
+          <div class="field">
+            <label for="f-summary">Summary</label>
+            <textarea id="f-summary" rows="3" oninput="renderResume()">Final-year mechanical engineering student with hands-on project experience in CAD design and thermal systems. Looking for an internship where I can apply classroom learning to real problems.</textarea>
+          </div>
+          <div class="field">
+            <label id="lbExp">Experience / Projects</label>
+            <div id="expList"></div>
+            <button type="button" class="add-btn" onclick="addEntry('exp')">+ Add another</button>
+          </div>
+          <div class="field">
+            <label id="lbEdu">Education</label>
+            <div id="eduList"></div>
+            <button type="button" class="add-btn" onclick="addEntry('edu')">+ Add another</button>
+          </div>
+          <div class="field">
+            <label for="f-skills">Skills (comma separated)</label>
+            <input id="f-skills" type="text" value="AutoCAD, SolidWorks, Thermodynamics, MATLAB, Team leadership" oninput="renderResume()">
+          </div>
+
+          <!-- Feature 1, 3, 4 Cards get injected right above builder-tools -->
+          <div class="builder-tools">
+            <button class="btn btn-dark" onclick="window.print()">Download / Print</button>
+            <button class="btn btn-outline" style="border-color:var(--line); color:var(--ink-soft);" onclick="saveDraft()">Save draft</button>
+            <button class="btn btn-outline" style="border-color:var(--line); color:var(--ink-soft);" onclick="runATS()">ATS check</button>
+            <button class="btn btn-gold" onclick="shareResume()">Cloud Save & Share</button>
+          </div>
+          <div id="atsOut"></div>
+        </div>
+
+        <div class="preview-stage">
+          <div class="resume-paper theme-t1" id="resumePaper">
+            <div class="rp-band" style="display:none;"></div>
+            <div class="rp-head-row">
+              <div class="rp-photo-wrap" id="rp-photo-wrap">
+                <img class="rp-photo" id="rp-photo" alt="Profile photo">
+              </div>
+              <div class="rp-head-text">
+                <div class="rp-name" id="rp-name">Aditi Sharma</div>
+                <div class="rp-role" id="rp-role">Mechanical Engineering Graduate</div>
+                <div class="rp-contact">
+                  <span id="rp-email">aditi.sharma@email.com</span>
+                  <span id="rp-phone">+91 98765 43210</span>
+                  <span id="rp-loc">Mathura, Uttar Pradesh</span>
+                </div>
+              </div>
+            </div>
+            <div class="rp-block">
+              <div class="rp-h">SUMMARY</div>
+              <p id="rp-summary"></p>
+            </div>
+            <div class="rp-block">
+              <div class="rp-h">EXPERIENCE &amp; PROJECTS</div>
+              <div id="rp-exp"></div>
+            </div>
+            <div class="rp-block">
+              <div class="rp-h">EDUCATION</div>
+              <div id="rp-edu"></div>
+            </div>
+            <div class="rp-block">
+              <div class="rp-h">SKILLS</div>
+              <div class="rp-skills" id="rp-skills"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark">P</span>
+          <div class="brand-text"><strong>Parichay</strong></div>
+        </a>
+        <p class="blurb">A free resume builder that treats formatting as the hard part — so you don't have to. Built for students and early-career job seekers.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="#templates">Templates</a>
+        <a href="#builder">Builder</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Parichay. Made for the ones writing their first resume.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SUPABASE EMAIL OTP MODAL -->
+<div class="modal-overlay" id="authOverlay" onclick="if(event.target===this) closeAuth()">
+  <div class="auth-card">
+    <button class="auth-close" onclick="closeAuth()" aria-label="Close">×</button>
+    <div class="auth-side">
+      <span class="brand-mark" style="width:52px;height:52px;font-size:24px;">P</span>
+      <div>
+        <h3>Your identity, saved in the cloud.</h3>
+        <p>Verify your email with a one-time code to save your resume permanently and access it from any device.</p>
+      </div>
+      <div class="quote">"Parichay" means introduction — we make sure yours reads clearly.</div>
+    </div>
+    <div class="auth-main">
+      <h3 style="font-size:22px;margin-bottom:8px;">Email Verification Login</h3>
+      <p class="small-note" style="margin-bottom:18px;margin-top:0;">No password needed. We'll send a 6-digit OTP to your email.</p>
+
+      <div id="otpStep1">
+        <div class="field">
+          <label for="otp-email">Email address</label>
+          <input id="otp-email" type="email" required placeholder="you@email.com">
+        </div>
+        <button type="button" id="sendOtpBtn" class="btn btn-gold btn-block" onclick="sendEmailOTP()">Send Verification OTP</button>
+      </div>
+
+      <div id="otpStep2" style="display:none;">
+        <div class="field">
+          <label for="otp-code">Enter 6-digit OTP</label>
+          <input id="otp-code" type="text" maxlength="6" placeholder="123456" style="letter-spacing:4px;font-weight:700;text-align:center;">
+        </div>
+        <button type="button" id="verifyOtpBtn" class="btn btn-dark btn-block" onclick="verifyEmailOTP()">Verify & Load Resume</button>
+        <p class="small-note"><a href="#" onclick="resetOtpModal(); return false;">Use a different email</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+window.PF_CONFIG = { BASE_URL: location.origin, API: '' };
+
+/* ---------------- 1. COMMON UTILITIES & LANGUAGES ---------------- */
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mainNav = document.getElementById('mainNav');
+hamburgerBtn.addEventListener('click', () => mainNav.classList.toggle('open'));
+mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function readImageFile(file, onDone){
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ showToast('Please choose an image file'); return; }
+  if(file.size > 3 * 1024 * 1024){ showToast('Please choose an image under 3MB'); return; }
+  const reader = new FileReader();
+  reader.onload = () => onDone(reader.result);
+  reader.readAsDataURL(file);
+}
+
+const LANGS = {
+  en:['English','Templates|Builder|Log in|Verify & Sync|Full name|Summary|Experience / Projects|Education|Skills|Download / Print'],
+  hi:['हिन्दी','टेम्पलेट|बनाएँ|लॉग इन|सत्यापित करें|पूरा नाम|सारांश|अनुभव / प्रोजेक्ट|शिक्षा|कौशल|डाउनलोड / प्रिंट'],
+  bn:['বাংলা','টেমপ্লেট|তৈরি করুন|লগ ইন|যাচাই করুন|পুরো নাম|সারাংশ|অভিজ্ঞতা / প্রকল্প|শিক্ষা|দক্ষতা|ডাউনলোড / প্রিন্ট'],
+  ur:['اردو','ٹیمپلیٹس|بنائیں|لاگ ان|تصدیق کریں|پورا نام|خلاصہ|تجربہ / پروجیکٹس|تعلیم|مہارتیں|ڈاؤن لوڈ / پرنٹ'],
+  es:['Español','Plantillas|Crear|Iniciar sesión|Verificar|Nombre completo|Resumen|Experiencia / Proyectos|Educación|Habilidades|Descargar / Imprimir'],
+  fr:['Français','Modèles|Créer|Connexion|Vérifier|Nom complet|Résumé|Expérience / Projets|Formation|Compétences|Télécharger / Imprimer'],
+  ar:['العربية','القوالب|إنشاء|تسجيل الدخول|تحقق|الاسم الكامل|الملخص|الخبرة / المشاريع|التعليم|المهارات|تنزيل / طباعة'],
+  zh:['中文','模板|制作|登录|验证|姓名|简介|经历 / 项目|教育背景|技能|下载 / 打印'],
+  ja:['日本語','テンプレート|作成|ログイン|認証|氏名|概要|職歴 / プロジェクト|学歴|スキル|ダウンロード / 打印'],
+  ru:['Русский','Шаблоны|Создать|Войти|Подтвердить|Полное имя|О себе|Опыт / Проекты|Образование|Навыки|Скачать / Печать']
+};
+const LSEL = ['#mainNav a:nth-child(1)','#mainNav a:nth-child(2)','#authButtons .btn-outline','#authButtons .btn-gold','label[for=f-name]','label[for=f-summary]','#lbExp','#lbEdu','label[for=f-skills]','.builder-tools .btn-dark'];
+function setLang(c){
+  if(!LANGS[c]) c = 'en';
+  const t = LANGS[c][1].split('|');
+  LSEL.forEach((s, i) => { const e = document.querySelector(s); if(e) e.textContent = t[i]; });
+  const h = document.querySelectorAll('#resumePaper .rp-h');
+  [5, 6, 7, 8].forEach((k, i) => { if(h[i]) h[i].textContent = t[k]; });
+  document.documentElement.dir = (c === 'ar' || c === 'ur') ? 'rtl' : 'ltr';
+  document.documentElement.lang = c;
+  document.getElementById('langSel').value = c;
+  try{ localStorage.setItem('parichay_lang', c); }catch(e){}
+}
+document.getElementById('langSel').innerHTML = Object.keys(LANGS).map(k => '<option value="' + k + '">' + LANGS[k][0] + '</option>').join('');
+let savedLang = 'en'; try{ savedLang = localStorage.getItem('parichay_lang') || 'en'; }catch(e){}
+setLang(savedLang);
+
+/* ---------------- 2. FEATURE 2: SANDBOX LINKER ---------------- */
+(function(){
+  function embedUrl(u){
+    try{
+      const x = new URL(u); if(x.protocol !== 'https:') return null;
+      const h = x.hostname.replace(/^www\./, '');
+      if(h === 'codepen.io') x.pathname = x.pathname.replace('/pen/', '/embed/');
+      if(h === 'codesandbox.io' && !x.pathname.startsWith('/embed/')) x.pathname = x.pathname.replace(/^\/(s|p\/sandbox)\//, '/embed/');
+      if(h === 'stackblitz.com') x.searchParams.set('embed', '1');
+      return x.href;
+    }catch(e){ return null; }
+  }
+  function links(x){
+    let h = '';
+    if(x.g && embedUrl(x.g)) h += '<a class="rp-link" href="' + esc(embedUrl(x.g)) + '" target="_blank" rel="noopener noreferrer">GitHub</a>';
+    if(x.u && embedUrl(x.u)) h += '<button type="button" class="demo-badge" data-url="' + esc(x.u) + '">\u25B6 Live demo</button>';
+    return h ? '<div>' + h + '</div>' : '';
+  }
+  document.body.insertAdjacentHTML('beforeend', '<div class="pf-modal" id="pfModal"><div class="box"><div class="bar"><span id="pfModalLink"></span><button type="button" class="btn btn-dark" id="pfModalClose" style="padding:6px 12px">Close</button></div><iframe id="pfFrame" title="Project preview"></iframe></div></div>');
+  const modal = document.getElementById('pfModal'), frame = document.getElementById('pfFrame');
+  function open(u){
+    const src = embedUrl(u); if(!src) return;
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+    frame.referrerPolicy = 'no-referrer'; frame.src = src;
+    document.getElementById('pfModalLink').innerHTML = 'Some sites refuse to be embedded. <a href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">Open in a new tab</a>';
+    modal.classList.add('open');
+  }
+  function close(){ modal.classList.remove('open'); frame.src = 'about:blank'; }
+  document.addEventListener('click', e => { const b = e.target.closest('.demo-badge'); if(b) open(b.dataset.url); if(e.target === modal) close(); });
+  document.getElementById('pfModalClose').onclick = close;
+  document.addEventListener('keydown', e => { if(e.key === 'Escape'){ close(); closeAuth(); } });
+  window.PfSandbox = {embedUrl, links};
+})();
+
+/* ---------------- 3. TEMPLATES & BUILDER CORE ---------------- */
+const MORE = [
+  ['theme-t7','Crimson Edge','#8B1E3F','#F8E8EE','Law & finance'],
+  ['theme-t8','Ocean Teal','#0F6E7A','#E2F2F4','IT & data'],
+  ['theme-t9','Forest','#2F6B3F','#E5F1E7','Civil & agriculture'],
+  ['theme-t10','Royal Purple','#5B3A8C','#EEE8F7','Creative roles'],
+  ['theme-t11','Slate Pro','#34495E','#E6EBF0','Management'],
+  ['theme-t12','Saffron','#C4561B','#FBE9DC','Sales & marketing']
+];
+document.head.appendChild(Object.assign(document.createElement('style'), {textContent: MORE.map(x => '.' + x[0] + '{--ac:' + x[2] + ';--bg:' + x[3] + ';}').join('')}));
+
+const TPLS = [
+  ['theme-t1','Indigo Classic'],['theme-t2','Sage Band'],['theme-t3','Gold Minimal'],
+  ['theme-t4','Mono Ink'],['theme-t5','Dual Tone'],['theme-t6','Warm Paper']
+].concat(MORE.map(x => [x[0], x[1]]));
+
+function tplByClass(c){ const m = TPLS.find(x => x[0] === c) || TPLS[0]; return {dataset:{tpl:m[0], name:m[1]}}; }
+
+(function(){
+  const grid = document.getElementById('tplGrid');
+  MORE.forEach(x => {
+    const c = document.createElement('div'); c.className = 'tpl-card'; c.dataset.tpl = x[0]; c.dataset.name = x[1];
+    c.innerHTML = '<div class="tpl-thumb"><div class="mini-bar" style="background:' + x[2] + ';width:55%"></div><div class="mini-line" style="width:60%"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div><div class="tpl-meta"><div><h4>' + x[1] + '</h4><span>' + x[4] + '</span></div><span class="tpl-pick">Use \u2192</span></div>';
+    grid.appendChild(c);
+  });
+  document.querySelectorAll('.tpl-card').forEach(c => c.addEventListener('click', () => {
+    selectTemplate(c);
+    document.getElementById('builder').scrollIntoView({behavior:'smooth'});
+  }));
+})();
+
+const paper = document.getElementById('resumePaper'), band = paper.querySelector('.rp-band'), tplNameEl = document.getElementById('activeTplName');
+const allThemes = TPLS.map(x => x[0]);
+let curTpl = 'theme-t1';
+
+function selectTemplate(c){
+  curTpl = c.dataset.tpl;
+  allThemes.forEach(t => paper.classList.remove(t));
+  paper.classList.add(curTpl);
+  paper.classList.toggle('theme-x', parseInt(curTpl.slice(7), 10) > 6);
+  band.style.display = (curTpl === 'theme-t2') ? 'block' : 'none';
+  tplNameEl.textContent = c.dataset.name;
+  document.querySelectorAll('.tpl-card').forEach(card => card.classList.toggle('active', card.dataset.tpl === curTpl));
+  try{ localStorage.setItem('parichay_tpl', curTpl); }catch(e){}
+}
+let savedTpl = 'theme-t1'; try{ savedTpl = localStorage.getItem('parichay_tpl') || 'theme-t1'; }catch(e){}
+selectTemplate(tplByClass(savedTpl));
+
+let resumePhotoDataUrl = null;
+function val(id){ return document.getElementById(id).value; }
+
+function renderResume(){
+  document.getElementById('rp-name').textContent = val('f-name') || 'Your Name';
+  document.getElementById('rp-role').textContent = val('f-role');
+  document.getElementById('rp-email').textContent = val('f-email');
+  document.getElementById('rp-phone').textContent = val('f-phone');
+  document.getElementById('rp-loc').textContent = val('f-loc');
+  document.getElementById('rp-summary').textContent = val('f-summary');
+  renderList('rp-exp', getEntries('exp'));
+  renderList('rp-edu', getEntries('edu'));
+
+  const skillsWrap = document.getElementById('rp-skills');
+  skillsWrap.innerHTML = '';
+  val('f-skills').split(',').map(s => s.trim()).filter(Boolean).forEach(s => {
+    const span = document.createElement('span');
+    span.textContent = s;
+    skillsWrap.appendChild(span);
+  });
+
+  const showPhoto = document.getElementById('f-show-photo').checked && !!resumePhotoDataUrl;
+  const photoWrap = document.getElementById('rp-photo-wrap');
+  if(showPhoto){
+    document.getElementById('rp-photo').src = resumePhotoDataUrl;
+    photoWrap.style.display = 'block';
+  } else {
+    photoWrap.style.display = 'none';
+  }
+}
+
+function handlePhotoUpload(e){
+  readImageFile(e.target.files[0], (dataUrl) => {
+    resumePhotoDataUrl = dataUrl;
+    document.getElementById('resumeAvatarPreview').innerHTML = '<img src="' + dataUrl + '" alt="">';
+    document.getElementById('removePhotoBtn').style.display = 'block';
+    const chk = document.getElementById('f-show-photo');
+    chk.disabled = false;
+    chk.checked = true;
+    renderResume();
+    showToast('Photo added to your resume');
+  });
+}
+
+function removePhoto(){
+  resumePhotoDataUrl = null;
+  document.getElementById('resumeAvatarPreview').innerHTML = 'No photo';
+  document.getElementById('removePhotoBtn').style.display = 'none';
+  document.getElementById('f-photo').value = '';
+  const chk = document.getElementById('f-show-photo');
+  chk.checked = false;
+  chk.disabled = true;
+  renderResume();
+}
+
+function smallPhoto(url){
+  return new Promise(r => {
+    const i = new Image();
+    i.onload = () => {
+      const c = document.createElement('canvas'); c.width = c.height = 200;
+      const s = Math.min(i.width, i.height);
+      c.getContext('2d').drawImage(i, (i.width - s) / 2, (i.height - s) / 2, s, s, 0, 0, 200, 200);
+      r(c.toDataURL('image/jpeg', 0.7));
+    };
+    i.onerror = () => r(null);
+    i.src = url;
+  });
+}
+
+function addEntry(type, v){
+  v = v || {};
+  const d = document.createElement('div'); d.className = 'entry';
+  d.innerHTML = '<button type="button" class="rm" aria-label="Remove">\u00d7</button>' +
+    '<input data-k="t" placeholder="' + (type === 'exp' ? 'Role, organisation, dates' : 'Degree, institute, years') + '" value="' + esc(v.t) + '">' +
+    (type === 'exp' ? '<textarea data-k="d" rows="2" placeholder="What you did and achieved">' + esc(v.d) + '</textarea>' +
+      '<input data-k="g" placeholder="GitHub URL (optional)" value="' + esc(v.g) + '">' +
+      '<input data-k="u" placeholder="Live demo / sandbox URL (CodePen, CodeSandbox, deployed app)" value="' + esc(v.u) + '">' : '');
+  d.querySelector('.rm').onclick = () => { d.remove(); renderResume(); };
+  d.addEventListener('input', renderResume);
+  document.getElementById(type + 'List').appendChild(d);
+  renderResume();
+}
+
+function getEntries(type){
+  return [...document.querySelectorAll('#' + type + 'List .entry')].map(e => ({
+    t: e.querySelector('[data-k=t]').value,
+    d: (e.querySelector('[data-k=d]') || {}).value || '',
+    g: (e.querySelector('[data-k=g]') || {}).value || '',
+    u: (e.querySelector('[data-k=u]') || {}).value || ''
+  })).filter(x => x.t || x.d);
+}
+
+function setEntries(type, arr){ document.getElementById(type + 'List').innerHTML = ''; arr.forEach(v => addEntry(type, v)); }
+
+function renderList(id, arr){
+  document.getElementById(id).innerHTML = arr.map(x => '<div class="rp-item"><b>' + esc(x.t) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + (window.PfSandbox ? PfSandbox.links(x) : '') + '</div>').join('');
+}
+
+if(!document.querySelector('#expList .entry')){
+  addEntry('exp', {t:'Design Intern, Bansal Fabrication — summer 2025', d:'Redesigned a conveyor bracket, cutting material use by 18%.'});
+  addEntry('exp', {t:'Final Year Project: Solar-assisted water pump', d:'Built and tested a working prototype with a 3-member team.', u:'https://codesandbox.io/embed/new?codemirror=1'});
+}
+if(!document.querySelector('#eduList .entry')) addEntry('edu', {t:'B.Tech, Mechanical Engineering — ASM Polytechnic, Mathura (2022–2026)'});
+
+function resumeData(){
+  return {
+    name: val('f-name'), role: val('f-role'), email: val('f-email'), phone: val('f-phone'),
+    loc: val('f-loc'), summary: val('f-summary'), skills: val('f-skills'),
+    exp: getEntries('exp'), edu: getEntries('edu'), tpl: curTpl,
+    photo: resumePhotoDataUrl, showPhoto: document.getElementById('f-show-photo').checked,
+    updated: Date.now()
+  };
+}
+
+function applyData(d){
+  if(!d) return;
+  [['name','f-name'],['role','f-role'],['email','f-email'],['phone','f-phone'],['loc','f-loc'],['summary','f-summary'],['skills','f-skills']].forEach(p => {
+    if(typeof d[p[0]] === 'string') document.getElementById(p[1]).value = d[p[0]];
+  });
+  if(Array.isArray(d.exp)) setEntries('exp', d.exp.map(x => ({t: String(x.t || ''), d: String(x.d || ''), g: String(x.g || ''), u: String(x.u || '')})));
+  if(Array.isArray(d.edu)) setEntries('edu', d.edu.map(x => ({t: String(x.t || ''), d: ''})));
+  if(typeof d.tpl === 'string') selectTemplate(tplByClass(d.tpl));
+  if(typeof d.photo === 'string' && d.photo.startsWith('data:image/')){
+    resumePhotoDataUrl = d.photo;
+    const k = document.getElementById('f-show-photo');
+    k.disabled = false;
+    k.checked = d.showPhoto !== false;
+    document.getElementById('resumeAvatarPreview').innerHTML = '<img src="' + d.photo + '" alt="">';
+    document.getElementById('removePhotoBtn').style.display = 'block';
+  }
+  renderResume();
+}
+
+function saveDraft(){
+  try{
+    localStorage.setItem('parichay_draft', JSON.stringify(resumeData()));
+    showToast('Draft saved on this device');
+  }catch(e){
+    showToast('Could not save draft — try a smaller photo');
+  }
+}
+
+(function loadDraft(){
+  try{
+    const raw = localStorage.getItem('parichay_draft');
+    if(raw) applyData(JSON.parse(raw));
+  }catch(e){}
+})();
+
+function runATS(){
+  const exp = getEntries('exp'), edu = getEntries('edu'), sk = val('f-skills').split(',').filter(s => s.trim()), sum = val('f-summary').trim();
+  const checks = [
+    [/^\S+@\S+\.\S+$/.test(val('f-email')), 'Valid email address'],
+    [val('f-phone').replace(/\D/g, '').length >= 10, 'Phone number with at least 10 digits'],
+    [sum.length >= 120 && sum.length <= 600, 'Summary of 120–600 characters (now ' + sum.length + ')'],
+    [exp.length > 0 && exp.every(x => x.d.length > 20), 'Every experience entry has a description'],
+    [exp.some(x => /\d/.test(x.d)), 'At least one measurable result (a number or percentage)'],
+    [edu.length > 0, 'Education section filled'],
+    [sk.length >= 5, 'At least 5 skills (now ' + sk.length + ')'],
+    [val('f-role').trim().length > 2, 'Target job title present'],
+    [!document.getElementById('f-show-photo').checked, 'Photo hidden (many ATS portals ignore photos; hide it for company portals)']
+  ];
+  const ok = checks.filter(c => c[0]).length;
+  document.getElementById('atsOut').innerHTML = '<div class="score">ATS score: ' + Math.round(ok / checks.length * 100) + '%</div><ul style="padding:0">' +
+    checks.map(c => '<li class="' + (c[0] ? 'ok' : 'bad') + '">' + (c[0] ? '\u2714 ' : '\u2718 ') + c[1] + '</li>').join('') + '</ul>';
+}
+
+/* ---------------- 4. FEATURE 1: 60-SECOND VIDEO PITCH ---------------- */
+(function(){
+  const MAX = 60, host = document.querySelector('.builder-tools'); if(!host) return;
+  let rec, stream, chunks = [], blob = null, sec = 0, timer;
+  host.insertAdjacentHTML('beforebegin',
+   '<div class="pf-card"><h4>Video Introduction / Pitch</h4>' +
+   '<textarea id="pfScript" rows="4" placeholder="Paste your 60-second script, or press Auto-generate"></textarea>' +
+   '<div class="pf-row"><button type="button" class="add-btn" id="pfGen">Auto-generate script</button></div>' +
+   '<div class="pf-tele" id="pfTele" hidden></div><video id="pfVideo" playsinline hidden></video>' +
+   '<div class="pf-row"><button type="button" class="btn btn-dark" id="pfRec">Record</button>' +
+   '<button type="button" class="add-btn" id="pfDel" hidden>Delete video</button><span class="pf-timer" id="pfTimer"></span></div>' +
+   '<p class="small-note" style="text-align:left">Up to 60 seconds. The video stays on your device until you publish.</p></div>');
+  const $ = id => document.getElementById(id), vid = $('pfVideo'), tele = $('pfTele');
+
+  $('pfGen').onclick = () => {
+    const sk = val('f-skills').split(',').map(s => s.trim()).filter(Boolean).slice(0, 3).join(', '), e = getEntries('exp')[0];
+    $('pfScript').value = 'Hello, I am ' + val('f-name') + ', ' + (val('f-role') || 'a motivated candidate') + '. ' +
+      (sk ? 'I work with ' + sk + '. ' : '') + (e ? 'Recently, I worked on ' + e.t + '. ' : '') +
+      'I learn quickly, I enjoy solving real problems, and I would love to contribute to your team. Thank you for watching.';
+  };
+  async function start(){
+    try{ stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}, audio:true}); }
+    catch(e){ showToast('Camera or microphone permission was blocked'); return; }
+    const mime = ['video/webm;codecs=vp9,opus', 'video/webm', 'video/mp4'].find(t => MediaRecorder.isTypeSupported(t));
+    rec = new MediaRecorder(stream, mime ? {mimeType: mime} : {}); chunks = [];
+    rec.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
+    rec.onstop = finish;
+    vid.srcObject = stream; vid.muted = true; vid.controls = false; vid.hidden = false; vid.play();
+    if($('pfScript').value.trim()){ tele.textContent = $('pfScript').value; tele.hidden = false; tele.scrollTop = 0; }
+    rec.start(); sec = 0; $('pfRec').textContent = 'Stop';
+    timer = setInterval(() => {
+      sec++; $('pfTimer').textContent = '\u25CF 0:' + String(sec).padStart(2, '0') + ' / 1:00';
+      tele.scrollTop = (sec / MAX) * (tele.scrollHeight - tele.clientHeight);
+      if(sec >= MAX) stop();
+    }, 1000);
+  }
+  function stop(){ clearInterval(timer); if(rec && rec.state !== 'inactive') rec.stop(); }
+  function finish(){
+    stream.getTracks().forEach(t => t.stop());
+    blob = new Blob(chunks, {type: rec.mimeType || 'video/webm'});
+    vid.srcObject = null; vid.src = URL.createObjectURL(blob); vid.muted = false; vid.controls = true;
+    tele.hidden = true; $('pfRec').textContent = 'Re-record'; $('pfDel').hidden = false; $('pfTimer').textContent = '';
+  }
+  $('pfRec').onclick = () => (rec && rec.state === 'recording') ? stop() : start();
+  $('pfDel').onclick = () => { blob = null; vid.removeAttribute('src'); vid.hidden = true; $('pfDel').hidden = true; $('pfRec').textContent = 'Record'; };
+  window.ParichayPitch = {getBlob: () => blob};
+})();
+
+/* ---------------- 5. FEATURE 3: MARKET CHECKER ---------------- */
+(function(){
+  const DB = {
+    'full-stack developer': {alias: ['full stack', 'fullstack', 'web developer', 'mern'], kw: ['javascript', 'html', 'css', 'react', 'node.js', 'express', 'mongodb', 'sql', 'rest api', 'git', 'typescript', 'docker', 'testing', 'aws']},
+    'frontend developer': {alias: ['front end', 'front-end', 'ui developer'], kw: ['javascript', 'html', 'css', 'react', 'typescript', 'responsive', 'git', 'accessibility', 'tailwind', 'testing', 'performance']},
+    'backend developer': {alias: ['back end', 'back-end', 'api developer'], kw: ['node.js', 'python', 'sql', 'rest api', 'express', 'mongodb', 'git', 'docker', 'authentication', 'testing', 'aws']},
+    'data analyst': {alias: ['data analysis', 'business analyst'], kw: ['sql', 'excel', 'python', 'pandas', 'power bi', 'tableau', 'statistics', 'data visualization', 'dashboard', 'etl', 'a/b testing']},
+    'software engineer': {alias: ['programmer', 'sde', 'developer'], kw: ['data structures', 'algorithms', 'python', 'java', 'c++', 'git', 'sql', 'oop', 'testing', 'operating system', 'dbms']},
+    'mechanical engineer': {alias: ['mechanical', 'design engineer'], kw: ['autocad', 'solidworks', 'thermodynamics', 'cad', 'manufacturing', 'matlab', 'ansys', 'fluid mechanics', 'project']}
+  };
+  function findRole(q){
+    q = q.toLowerCase().trim(); if(!q) return null;
+    return Object.keys(DB).find(k => k.includes(q) || q.includes(k) || DB[k].alias.some(a => q.includes(a))) || null;
+  }
+  function analyze(roleText){
+    const role = findRole(roleText); if(!role) return null;
+    const text = [val('f-skills'), val('f-summary'), JSON.stringify(getEntries('exp'))].join(' ').toLowerCase();
+    const has = k => text.includes(k), kws = DB[role].kw, hit = kws.filter(has);
+    return {role, score: Math.round(hit.length / kws.length * 100), missing: kws.filter(k => !has(k)).slice(0, 3)};
+  }
+  const host = document.querySelector('.builder-tools'); if(!host) return;
+  host.insertAdjacentHTML('beforebegin', '<div class="pf-card"><h4>Market Check</h4><input id="pfRole" placeholder="Target role, e.g. Full-Stack Developer"><div class="pf-row"><button type="button" class="btn btn-gold" id="pfMarketBtn">Market Check</button></div><div id="pfMarket"></div></div>');
+  document.getElementById('pfRole').value = val('f-role');
+  document.getElementById('pfMarketBtn').onclick = () => {
+    const out = document.getElementById('pfMarket'), r = analyze(document.getElementById('pfRole').value);
+    if(!r){ out.innerHTML = '<p class="bad" style="margin-top:8px">Role not found. Try: ' + Object.keys(DB).join(', ') + '.</p>'; return; }
+    out.innerHTML = '<div class="score" style="font-family:Fraunces,serif;font-size:20px;margin-top:8px">ATS Match: ' + r.score + '%</div><div class="pf-bar"><i style="width:' + r.score + '%"></i></div>' +
+      (r.missing.length ? '<p>Add these high-value keywords to your skills or projects:</p><ul style="margin:6px 0 0 18px">' + r.missing.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul>' : '<p class="ok">Great coverage for this role.</p>');
+  };
+  window.PfMarket = {DB, analyze};
+})();
+
+/* ---------------- 6. FEATURE 4: QR FOOTER & VIEW TRACKER ---------------- */
+(function(){
+  const CFG = Object.assign({BASE_URL: location.origin, API: ''}, window.PF_CONFIG || {});
+  const KEY = 'pf_pub', NAME = /^[a-z0-9_-]{3,30}$/;
+  let pub = {}; try{ pub = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(pub)); }catch(e){} };
+  const paperEl = document.getElementById('resumePaper'), host = document.querySelector('.builder-tools'); if(!paperEl || !host) return;
+  const $ = id => document.getElementById(id);
+
+  paperEl.insertAdjacentHTML('beforeend', '<div class="rp-footer" id="rpFooter"></div>');
+  host.insertAdjacentHTML('beforebegin',
+   '<div class="pf-card"><h4>Publish and track views<span class="pf-badge" id="pfNew" hidden></span></h4>' +
+   '<input id="pfUser" placeholder="Choose a username (letters, numbers, - or _)">' +
+   '<div class="pf-row"><button type="button" class="btn btn-dark" id="pfPub">Publish</button><button type="button" class="add-btn" id="pfSeen" hidden>Mark views as seen</button></div>' +
+   '<p class="small-note" id="pfInfo" style="text-align:left"></p></div>');
+  $('pfUser').value = pub.username || 'aditi-sharma';
+
+  function qr(text, label){
+    const d = document.createElement('div'), box = document.createElement('div'), s = document.createElement('span');
+    d.className = 'qr'; s.textContent = label; d.append(box, s);
+    if(typeof QRCode !== 'undefined') new QRCode(box, {text, width: 78, height: 78, correctLevel: QRCode.CorrectLevel.M}); else box.textContent = text;
+    return d;
+  }
+  function drawFooter(){
+    const f = $('rpFooter'), u = $('pfUser').value.trim().toLowerCase(); f.innerHTML = '';
+    if(!NAME.test(u)) return;
+    f.appendChild(qr(CFG.BASE_URL + '/view/' + u, 'Scan to view online'));
+    if(pub.video && pub.username === u) f.appendChild(qr(CFG.BASE_URL + '/view/' + u + '#video', 'Scan for video pitch'));
+  }
+  $('pfUser').addEventListener('input', drawFooter);
+
+  let latest = 0;
+  async function refresh(){
+    if(!pub.username) return;
+    try{
+      if(pub.demo) latest = +localStorage.getItem('pf_views_' + pub.username) || 0;
+      else{ const r = await fetch(CFG.API + '/api/stats/' + pub.username, {headers: {'x-owner-token': pub.token || ''}}); if(!r.ok) return; latest = (await r.json()).views; }
+    }catch(e){ return; }
+    const fresh = latest - (+localStorage.getItem('pf_seen_' + pub.username) || 0);
+    $('pfNew').hidden = $('pfSeen').hidden = fresh <= 0;
+    $('pfNew').textContent = 'Your resume was viewed! (' + fresh + ' new)';
+    $('pfInfo').textContent = 'Public link: ' + CFG.BASE_URL + '/view/' + pub.username + '  |  Total views: ' + latest + (pub.demo ? '  |  Demo mode' : '');
+  }
+  $('pfSeen').onclick = () => { localStorage.setItem('pf_seen_' + pub.username, latest); refresh(); };
+
+  async function publish(){
+    const u = $('pfUser').value.trim().toLowerCase();
+    if(!NAME.test(u)){ showToast('Username: 3-30 letters, numbers, - or _'); return; }
+    const body = resumeData();
+    body.photo = (resumePhotoDataUrl && $('f-show-photo').checked) ? await smallPhoto(resumePhotoDataUrl) : null;
+    const mine = pub.username === u;
+    try{
+      const r = await fetch(CFG.API + '/api/publish', {method: 'POST', headers: {'Content-Type': 'application/json', 'x-owner-token': mine ? (pub.token || '') : ''}, body: JSON.stringify({username: u, resume: body})});
+      const j = await r.json();
+      if(!r.ok){ showToast(j.error === 'taken' ? 'That username is taken, try another' : 'Could not publish'); return; }
+      pub = {username: u, token: j.token || pub.token, video: mine ? pub.video : null};
+      showToast('Published! Public link ready.');
+    }catch(e){
+      pub = {username: u, token: 'local', demo: true};
+      showToast('Published in local mode.');
+    }
+    save(); drawFooter(); refresh();
+  }
+  $('pfPub').onclick = publish;
+
+  const q = new URLSearchParams(location.search).get('pfview');
+  if(q && NAME.test(q)) localStorage.setItem('pf_views_' + q, (+localStorage.getItem('pf_views_' + q) || 0) + 1);
+  drawFooter(); refresh(); setInterval(refresh, 60000);
+})();
+
+/* ---------------- 7. SUPABASE EMAIL OTP & CLOUD SYNC ---------------- */
+const authOverlay = document.getElementById('authOverlay');
+function openAuth(){ authOverlay.classList.add('open'); }
+function closeAuth(){ authOverlay.classList.remove('open'); }
+function resetOtpModal(){
+  document.getElementById('otpStep1').style.display = 'block';
+  document.getElementById('otpStep2').style.display = 'none';
+}
+
+let currentEmail = localStorage.getItem('parichay_verified_email') || null;
+
+function reflectSession(){
+  const authButtons = document.getElementById('authButtons');
+  const userChip = document.getElementById('userChip');
+  if(currentEmail){
+    authButtons.style.display = 'none';
+    userChip.style.display = 'flex';
+    document.getElementById('userName').textContent = currentEmail.split('@')[0];
+    document.getElementById('userAvatar').textContent = currentEmail.charAt(0).toUpperCase();
+  } else {
+    authButtons.style.display = 'flex';
+    userChip.style.display = 'none';
+  }
+}
+
+function logout(){
+  currentEmail = null;
+  localStorage.removeItem('parichay_verified_email');
+  reflectSession();
+  showToast('Logged out');
+}
+
+async function sendEmailOTP(){
+  const email = document.getElementById('otp-email').value.trim().toLowerCase();
+  if(!email){ showToast('Please enter your email'); return; }
+  const btn = document.getElementById('sendOtpBtn');
+  btn.textContent = 'Sending...'; btn.disabled = true;
+  try{
+    const res = await fetch('/api/auth/send-otp', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email})
+    });
+    const text = await res.text();
+    let data = {};
+    try{ data = JSON.parse(text); }catch(err){ throw new Error('HTTP ' + res.status + ': Backend route not reachable'); }
+    if(res.ok && data.success){
+      document.getElementById('otpStep1').style.display = 'none';
+      document.getElementById('otpStep2').style.display = 'block';
+      showToast('OTP sent to ' + email);
+    } else {
+      showToast(data.error || ('Error ' + res.status));
+    }
+  }catch(e){
+    showToast(e.message || 'Server error sending OTP');
+  }finally{
+    btn.textContent = 'Send Verification OTP'; btn.disabled = false;
+  }
+}
+
+async function verifyEmailOTP(){
+  const email = document.getElementById('otp-email').value.trim().toLowerCase();
+  const token = document.getElementById('otp-code').value.trim();
+  if(!token){ showToast('Enter the 6-digit OTP'); return; }
+  const btn = document.getElementById('verifyOtpBtn');
+  btn.textContent = 'Verifying...'; btn.disabled = true;
+  try{
+    const res = await fetch('/api/auth/verify-otp', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email, token})
+    });
+    const text = await res.text();
+    let data = {};
+    try{ data = JSON.parse(text); }catch(err){ throw new Error('HTTP ' + res.status + ': Verify route not reachable'); }
+    if(res.ok && data.success){
+      currentEmail = email;
+      localStorage.setItem('parichay_verified_email', email);
+      reflectSession();
+      closeAuth();
+      showToast('Verified! Loading cloud resume...');
+      await loadCloudResume(email);
+    } else {
+      showToast(data.error || 'Invalid OTP');
+    }
+  }catch(e){
+    showToast(e.message || 'Verification failed');
+  }finally{
+    btn.textContent = 'Verify & Load Resume'; btn.disabled = false;
+  }
+}
+
+async function loadCloudResume(email){
+  try{
+    const res = await fetch('/api/resume/' + encodeURIComponent(email));
+    const json = await res.json();
+    if(json.success && json.resumeData){
+      applyData(json.resumeData);
+      showToast('Cloud resume loaded!');
+    }
+  }catch(e){}
+}
+
+async function shareResume(){
+  saveDraft();
+  if(!currentEmail){
+    showToast('Log in with Email OTP to save to cloud');
+    openAuth();
+    return;
+  }
+  try{
+    const payload = resumeData();
+    if(resumePhotoDataUrl && document.getElementById('f-show-photo').checked){
+      payload.photo = await smallPhoto(resumePhotoDataUrl);
+    }
+    const res = await fetch('/api/resume/save', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({email: currentEmail, resumeData: payload})
+    });
+    const data = await res.json();
+    if(data.success){
+      showToast('Saved to Supabase Cloud!');
+    } else {
+      showToast('Cloud save error: ' + data.error);
+    }
+  }catch(e){
+    showToast('Network error saving to cloud');
+  }
+}
+
+reflectSession();
+if(currentEmail) loadCloudResume(currentEmail);
+</script>
+</body>
+</html>
