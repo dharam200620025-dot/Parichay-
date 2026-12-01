@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Templates — Parichay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-logo" role="img" aria-label="Parichay logo"></span>
+      <div class="brand-text">
+        <strong>Parichay</strong>
+        <span>a proper introduction, on paper</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="templates.html">Templates</a>
+      <a href="build.html">Build</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <select id="langSel" aria-label="Language" onchange="setLang(this.value)"></select>
+      <div id="authButtons" style="display:flex; gap:12px;">
+        <button class="btn btn-outline" onclick="openAuth('login')">Log in</button>
+        <button class="btn btn-gold" onclick="openAuth('signup')">Get started</button>
+      </div>
+      <div id="userChip">
+        <div class="avatar" id="userAvatar">P</div>
+        <span id="userName">You</span>
+        <button onclick="logout()">Log out</button>
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section id="templates" style="background:var(--cream-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Templates</div>
+      <h2>Twelve starting points, all editable</h2>
+      <p>Click any template to load it into the builder below with your details already in place.</p>
+    </div>
+
+    <div class="tpl-grid" id="tplGrid">
+      <div class="tpl-card t1" data-tpl="theme-t1" data-name="Indigo Classic">
+        <div class="tpl-thumb t1"><div class="mini-bar"></div><div class="mini-line" style="width:60%"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+        <div class="tpl-meta"><div><h4>Indigo Classic</h4><span>Best for corporate roles</span></div><span class="tpl-pick">Use →</span></div>
+      </div>
+      <div class="tpl-card t2" data-tpl="theme-t2" data-name="Sage Band">
+        <div class="tpl-thumb t2"><div class="mini-bar"></div><div class="mini-line" style="width:60%; margin-top:10px"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+        <div class="tpl-meta"><div><h4>Sage Band</h4><span>Best for design & marketing</span></div><span class="tpl-pick">Use →</span></div>
+      </div>
+      <div class="tpl-card t3" data-tpl="theme-t3" data-name="Gold Minimal">
+        <div class="tpl-thumb t3"><div class="mini-bar"></div><div class="mini-line" style="width:60%"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+        <div class="tpl-meta"><div><h4>Gold Minimal</h4><span>Best for internships</span></div><span class="tpl-pick">Use →</span></div>
+      </div>
+      <div class="tpl-card t4" data-tpl="theme-t4" data-name="Mono Ink">
+        <div class="tpl-thumb t4"><div class="mini-bar"></div><div class="mini-line" style="width:60%"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+        <div class="tpl-meta"><div><h4>Mono Ink</h4><span>Best for research & academia</span></div><span class="tpl-pick">Use →</span></div>
+      </div>
+      <div class="tpl-card t5" data-tpl="theme-t5" data-name="Dual Tone">
+        <div class="tpl-thumb t5"><div class="mini-bar"></div><div class="mini-line" style="width:60%; margin-top:10px"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+        <div class="tpl-meta"><div><h4>Dual Tone</h4><span>Best for engineering</span></div><span class="tpl-pick">Use →</span></div>
+      </div>
+      <div class="tpl-card t6" data-tpl="theme-t6" data-name="Warm Paper">
+        <div class="tpl-thumb t6"><div class="mini-bar"></div><div class="mini-line" style="width:60%"></div><div class="mini-line"></div><div class="mini-line" style="width:85%"></div></div>
+        <div class="tpl-meta"><div><h4>Warm Paper</h4><span>Best for first resumes</span></div><span class="tpl-pick">Use →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-logo" role="img" aria-label="Parichay logo"></span>
+          <div class="brand-text"><strong>Parichay</strong></div>
+        </a>
+        <p class="blurb">A free resume builder that treats formatting as the hard part — so you don't have to. Built for students and early-career job seekers.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="templates.html">Templates</a>
+        <a href="build.html">Builder</a>
+        <a href="how-it-works.html">How it works</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="contact.html">Contact</a>
+        <a href="#" onclick="return false;">About</a>
+        <a href="contact.html#feedback">Feedback</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#" onclick="return false;">Privacy</a>
+        <a href="#" onclick="return false;">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Parichay. Made for the ones writing their first resume.</span>
+      <div class="socials">
+        <a href="https://www.instagram.com/actbydhruv" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="#" onclick="return false;" aria-label="LinkedIn">in</a>
+        <a href="#" onclick="return false;" aria-label="X">X</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="authOverlay" onclick="if(event.target===this) closeAuth()">
+  <div class="auth-card">
+    <button class="auth-close" onclick="closeAuth()" aria-label="Close">×</button>
+    <div class="auth-side">
+      <span class="brand-logo" role="img" aria-label="Parichay logo" style="width:60px;height:56px"></span>
+      <div>
+        <h3>Your identity, formatted well.</h3>
+        <p>Save your details once, and reuse them across every template — your next application starts half-finished.</p>
+      </div>
+      <div class="quote">"Parichay" means introduction — we just make sure yours reads clearly.</div>
+    </div>
+    <div class="auth-main">
+      <div class="auth-tabs">
+        <button id="tabLoginBtn" class="active" onclick="switchAuthTab('login')">Log in</button>
+        <button id="tabSignupBtn" onclick="switchAuthTab('signup')">Sign up</button>
+      </div>
+
+      <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+        <div class="field">
+          <label for="li-email">Email</label>
+          <input id="li-email" type="email" required placeholder="you@email.com">
+        </div>
+        <div class="field">
+          <label for="li-pass">Password</label>
+          <input id="li-pass" type="password" required placeholder="••••••••">
+        </div>
+        <div class="form-error" id="loginError">That email and password combination isn't right.</div>
+        <button type="submit" class="btn btn-gold btn-block" style="margin-top:6px;">Log in</button>
+        <p class="small-note">New here? <a href="#" onclick="switchAuthTab('signup'); return false;">Create an account</a></p>
+      </form>
+
+      <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
+        <div class="field">
+          <label>Profile photo (optional)</label>
+          <div class="avatar-upload">
+            <div class="avatar-preview" id="signupAvatarPreview">No photo</div>
+            <div class="avatar-actions">
+              <label class="file-btn" for="su-photo">Upload photo</label>
+              <input type="file" id="su-photo" accept="image/*" onchange="handleSignupPhotoUpload(event)">
+              <button type="button" class="remove-photo" id="removeSignupPhotoBtn" onclick="removeSignupPhoto()" style="display:none;">Remove photo</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="su-name">Full name</label>
+          <input id="su-name" type="text" required placeholder="Aditi Sharma">
+        </div>
+        <div class="field">
+          <label for="su-email">Email</label>
+          <input id="su-email" type="email" required placeholder="you@email.com">
+        </div>
+        <div class="field">
+          <label for="su-pass">Password</label>
+          <input id="su-pass" type="password" required placeholder="At least 6 characters">
+        </div>
+        <div class="form-error" id="signupError">Please fill in every field with a valid password.</div>
+        <button type="submit" class="btn btn-gold btn-block" style="margin-top:6px;">Create account</button>
+        <p class="small-note">Already have one? <a href="#" onclick="switchAuthTab('login'); return false;">Log in</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="common.js"></script>
+<script src="templates.js"></script>
+</body>
+</html>

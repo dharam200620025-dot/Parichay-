@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume - Parichay</title>
+<link rel="icon" href="/logo.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/features.css">
+</head>
+<body style="background:var(--cream)">
+<div class="wrap" style="max-width:820px;padding:24px 16px"><div id="app">Loading...</div>
+<p class="small-note"><a href="/index.html">Made with Parichay</a></p></div>
+<script src="/sandbox.js"></script>
+<script>
+/* Public recruiter view: loads /api/resume/<username> and renders it with the same template classes as the builder. */
+(async function(){
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const app = document.getElementById('app'), u = decodeURIComponent(location.pathname.split('/').pop());
+  const r = await fetch('/api/resume/' + encodeURIComponent(u));
+  if(!r.ok){ app.textContent = 'Resume not found.'; return; }
+  const {resume: d, video} = await r.json();
+  const C = {7:['#8B1E3F','#F8E8EE'],8:['#0F6E7A','#E2F2F4'],9:['#2F6B3F','#E5F1E7'],10:['#5B3A8C','#EEE8F7'],11:['#34495E','#E6EBF0'],12:['#C4561B','#FBE9DC']};
+  const m = /^theme-t(\d+)$/.exec(d.tpl || ''), n = m && +m[1] >= 1 && +m[1] <= 12 ? +m[1] : 1;
+  const list = a => (a || []).map(x => '<div class="rp-item"><b>' + esc(x.t) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + PfSandbox.links(x) + '</div>').join('');
+  const skills = String(d.skills || '').split(',').map(s => s.trim()).filter(Boolean).map(s => '<span>' + esc(s) + '</span>').join('');
+  const photo = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.photo || '') ? '<div class="rp-photo-wrap" style="display:block"><img class="rp-photo" src="' + d.photo + '" alt=""></div>' : '';
+  app.innerHTML = '<div class="resume-paper theme-t' + n + (n > 6 ? ' theme-x" style="--ac:' + C[n][0] + ';--bg:' + C[n][1] : '') + '">' +
+    '<div class="rp-head-row">' + photo + '<div class="rp-head-text"><div class="rp-name">' + esc(d.name) + '</div><div class="rp-role">' + esc(d.role) + '</div>' +
+    '<div class="rp-contact"><span>' + esc(d.email) + '</span><span>' + esc(d.phone) + '</span><span>' + esc(d.loc) + '</span></div></div></div>' +
+    '<div class="rp-block"><div class="rp-h">Summary</div><p>' + esc(d.summary) + '</p></div>' +
+    '<div class="rp-block"><div class="rp-h">Experience &amp; Projects</div>' + list(d.exp) + '</div>' +
+    '<div class="rp-block"><div class="rp-h">Education</div>' + list(d.edu) + '</div>' +
+    '<div class="rp-block"><div class="rp-h">Skills</div><div class="rp-skills">' + skills + '</div></div>' +
+    (video ? '<div class="rp-block" id="video"><div class="rp-h">Video introduction</div><video controls playsinline style="width:100%;margin-top:8px" src="' + esc(video) + '"></video></div>' : '') + '</div>';
+  if(location.hash === '#video'){ const v = document.getElementById('video'); if(v) v.scrollIntoView(); }
+})();
+</script></body></html>
