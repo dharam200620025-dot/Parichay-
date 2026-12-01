@@ -1,15 +1,17 @@
-   {
-     "$schema": "https://openapi.vercel.sh/vercel.json",
-     "rewrites": [
-       {
-         "source": "/api/(.*)",
-         "destination": "/server.js"
-       },
-       {
-         "source": "/view/(.*)",
-         "destination": "/server.js"
-       }
-     ]
-   }
+     {
+       "$schema": "https://openapi.vercel.sh/vercel.json",
+       "rewrites": [
+         {
+           "source": "/api/(.*)",
+           "destination": "/api/index.js"
+         },
+         {
+           "source": "/view/(.*)",
+           "destination": "/api/index.js"
+         }
+       ]
+     }
+
+
 
 
