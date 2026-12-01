@@ -36,19 +36,37 @@ app.get('/api/health', (req, res) => {
     });
 });
 
-// --- SUPABASE AUTH ROUTES (Email OTP Login) ---
+// --- SUPABASE AUTH ROUTES (Magic Link + Email OTP Login) ---
 app.post('/api/auth/send-otp', async (req, res) => {
     try {
         if (!supabase) return res.status(500).json({ error: supabaseInitError || 'Supabase not configured' });
-        const { email } = req.body;
+        const { email, redirectTo } = req.body;
         if (!email) return res.status(400).json({ error: 'Email is required' });
 
-        const { error } = await supabase.auth.signInWithOtp({ email });
+        const options = {};
+        if (redirectTo) options.emailRedirectTo = redirectTo;
+
+        const { error } = await supabase.auth.signInWithOtp({ email, options });
         if (error) return res.status(400).json({ error: error.message });
 
-        res.json({ success: true, message: 'OTP sent to your email!' });
+        res.json({ success: true, message: 'Verification link sent to your email!' });
     } catch (e) {
         res.status(500).json({ error: 'Server exception: ' + e.message });
+    }
+});
+
+app.post('/api/auth/verify-token', async (req, res) => {
+    try {
+        if (!supabase) return res.status(500).json({ error: supabaseInitError || 'Supabase not configured' });
+        const { access_token } = req.body;
+        if (!access_token) return res.status(400).json({ error: 'Access token required' });
+
+        const { data, error } = await supabase.auth.getUser(access_token);
+        if (error || !data.user) return res.status(400).json({ error: error ? error.message : 'Invalid session' });
+
+        res.json({ success: true, email: data.user.email });
+    } catch (e) {
+        res.status(500).json({ error: 'Token verify exception: ' + e.message });
     }
 });
 
